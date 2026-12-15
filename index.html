@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LensCraft | Photography Studio</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="apple-touch-icon" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <div class="main_box">
+      <input type="checkbox" id="check" />
+      <div class="btn_one">
+        <label for="check" style="color: white">
+          <i class="fa-solid fa-bars"></i>
+        </label>
+      </div>
+
+      <div class="sidebar_menu">
+        <div class="logo">
+          <a href="index.html">LensCraft</a>
+        </div>
+
+        <div class="btn_two">
+          <label for="check" style="color: grey">
+            <i class="fa-solid fa-xmark"></i>
+          </label>
+        </div>
+
+        <div class="menu">
+          <ul>
+            <li>
+              <i class="fa-solid fa-image"></i>
+              <a href="gallery.html">Gallery</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <a href="#shortcuts" id="shortcutsLink">Shortcuts</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-photo-film"></i>
+              <a href="exhibits.html">Exhibits</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-calendar-days"></i>
+              <a href="#events">Events</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-store"></i>
+              <a href="#store">Store</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-pen-nib"></i>
+              <a href="blog.html">Blog</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-camera"></i>
+              <a href="book.html">Book Shoot</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="#contact">Contact</a>
+            </li>
+            <li>
+              <i class="fa-regular fa-comments"></i>
+              <a href="#feedback">Feedback</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="social_media">
+          <ul>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </ul>
+        </div>
+      </div>
+
+      <header class="top_bar">
+        <a href="index.html" class="top_logo" aria-label="Back to home screen" title="Back to Home">
+          <img src="logo.png" alt="LensCraft Studio Logo" />
+          <span class="top_logo_text">LensCraft</span>
+        </a>
+        <span class="studio_tag"><i class="fa-solid fa-camera-retro"></i> LensCraft Studio</span>
+        <button class="tint_toggle" id="tintToggle" type="button" title="Switch background mood">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+          <span id="tintLabel">Mood: Classic</span>
+        </button>
+        <button class="bag_toggle" id="bagToggle" type="button" aria-label="Open shopping bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Bag (<span id="bagCount">0</span>)</span>
+        </button>
+        <a href="blog.html" class="top_cta">Blog</a>
+        <a href="book.html" class="top_cta">Book a Shoot</a>
+      </header>
+
+      <main class="main_content">
+        <section class="hero_section">
+          <div class="hero_text">
+            <span class="eyebrow"><span class="eyebrow_dot"></span> Photography &amp; Visual Arts</span>
+            <h1>Capturing <em>Quiet Moments</em> in Time</h1>
+            <p>
+              Curated street, portrait, and landscape stories framed through natural light and
+              minimalist composition.
+            </p>
+            <div class="hero_actions">
+              <a href="gallery.html" class="btn_primary">
+                <i class="fa-solid fa-images"></i> Explore Gallery
+              </a>
+              <a href="exhibits.html" class="btn_secondary">
+                <i class="fa-solid fa-photo-film"></i> View Exhibits
+              </a>
+            </div>
+            <div class="exif_badge">
+              <span><i class="fa-solid fa-camera"></i> 35mm</span>
+              <span>f/1.8</span>
+              <span>1/250s</span>
+              <span>ISO 100</span>
+            </div>
+          </div>
+
+          <aside class="featured_card" id="featured">
+            <div class="featured_img_wrap">
+              <img src="images/featured-exhibit.jpg" alt="Featured Exhibit Preview" id="exhibitImg" />
+              <span class="featured_pill">Featured Exhibit</span>
+              <div class="exhibit_controls">
+                <button type="button" id="exhibitPrev" aria-label="Previous exhibit"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" id="exhibitNext" aria-label="Next exhibit"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="featured_body">
+              <h2 id="exhibitTitle">Shadows &amp; Golden Hour</h2>
+              <p id="exhibitMeta">Annual Winter Showcase &bull; Dec 15 &ndash; Jan 20</p>
+              <div class="stats_row">
+                <div>
+                  <strong>120+</strong>
+                  <span>Photos</span>
+                </div>
+                <div>
+                  <strong>14</strong>
+                  <span>Exhibits</span>
+                </div>
+                <div>
+                  <strong>4K</strong>
+                  <span>Prints</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="gallery_strip" id="gallery">
+          <div class="strip_header" id="shortcuts">
+            <div class="strip_title_group">
+              <h3>Recent Frames</h3>
+              <button class="likes_summary" id="likesFilterBtn" type="button" title="View saved favorites">
+                <i class="fa-solid fa-heart"></i> <span id="likesCount">0</span> Saved
+              </button>
+            </div>
+            <div class="filter_pills" role="tablist" aria-label="Photo categories">
+              <button class="filter_btn active" data-filter="all">All</button>
+              <button class="filter_btn" data-filter="portrait">Portraits</button>
+              <button class="filter_btn" data-filter="landscape">Landscape</button>
+              <button class="filter_btn" data-filter="street">Street</button>
+              <button class="filter_btn" data-filter="saved">Saved</button>
+            </div>
+          </div>
+
+          <div class="photo_grid">
+            <article class="photo_card" data-id="alpine-dawn" data-category="landscape" data-title="Alpine Dawn" data-exif="24mm • f/4.0 • 1/500s • ISO 100">
+              <img src="images/alpine-dawn.jpg" alt="Alpine Dawn landscape" />
+              <button class="like_btn" type="button" aria-label="Save to favorites"><i class="fa-regular fa-heart"></i></button>
+              <span class="exif_tooltip">24mm &bull; f/4.0 &bull; 1/500s</span>
+              <div class="card_overlay">
+                <span>Landscape</span>
+                <h4>Alpine Dawn</h4>
+              </div>
+            </article>
+            <article class="photo_card" data-id="studio-silence" data-category="portrait" data-title="Studio Silence" data-exif="85mm • f/1.4 • 1/200s • ISO 200">
+              <img src="images/studio-silence.jpg" alt="Studio Silence portrait" class="portrait_focus" />
+              <button class="like_btn" type="button" aria-label="Save to favorites"><i class="fa-regular fa-heart"></i></button>
+              <span class="exif_tooltip">85mm &bull; f/1.4 &bull; 1/200s</span>
+              <div class="card_overlay">
+                <span>Portraits</span>
+                <h4>Studio Silence</h4>
+              </div>
+            </article>
+            <article class="photo_card" data-id="neon-rain" data-category="street" data-title="Neon Rain" data-exif="35mm • f/2.0 • 1/125s • ISO 800">
+              <img src="images/neon-rain.jpg" alt="Neon Rain street" />
+              <button class="like_btn" type="button" aria-label="Save to favorites"><i class="fa-regular fa-heart"></i></button>
+              <span class="exif_tooltip">35mm &bull; f/2.0 &bull; 1/125s</span>
+              <div class="card_overlay">
+                <span>Street</span>
+                <h4>Neon Rain</h4>
+              </div>
+            </article>
+            <article class="photo_card" data-id="monochrome-ridge" data-category="landscape" data-title="Monochrome Ridge" data-exif="50mm • f/5.6 • 1/320s • ISO 100">
+              <img src="images/monochrome-ridge.jpg" alt="Monochrome Ridge landscape" class="filter_bw" />
+              <button class="like_btn" type="button" aria-label="Save to favorites"><i class="fa-regular fa-heart"></i></button>
+              <span class="exif_tooltip">50mm &bull; f/5.6 &bull; 1/320s</span>
+              <div class="card_overlay">
+                <span>Landscape</span>
+                <h4>Monochrome Ridge</h4>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="info_section" id="colorgrade">
+          <div class="section_head">
+            <h3>Color Grade Comparison</h3>
+            <span>Drag slider to compare RAW vs. Preset Grade</span>
+          </div>
+          <div class="compare_toolbar">
+            <div class="compare_presets" role="tablist" aria-label="Color grade presets">
+              <button class="filter_btn preset_btn active" type="button" data-preset="cinematic" data-label="Cinematic">Cinematic</button>
+              <button class="filter_btn preset_btn" type="button" data-preset="warm" data-label="Warm Golden">Warm Golden</button>
+              <button class="filter_btn preset_btn" type="button" data-preset="teal" data-label="Moody Teal">Moody Teal</button>
+              <button class="filter_btn preset_btn" type="button" data-preset="matte" data-label="Film Matte">Film Matte</button>
+              <button class="filter_btn preset_btn" type="button" data-preset="bw" data-label="B&W Silver">B&amp;W Silver</button>
+            </div>
+            <label class="compare_upload_btn" for="compareUpload">
+              <i class="fa-solid fa-upload"></i> Try Your Photo
+            </label>
+            <input type="file" id="compareUpload" accept="image/*" hidden />
+          </div>
+          <div class="compare_wrap">
+            <img src="images/color-grade.jpg" alt="Color-graded final photo" class="compare_img compare_after" id="compareAfterImg" />
+            <div class="compare_before_wrap" id="compareBeforeWrap">
+              <img src="images/color-grade.jpg" alt="Unedited RAW photo" class="compare_img compare_before" id="compareBeforeImg" />
+            </div>
+            <div class="compare_divider" id="compareDivider">
+              <span class="compare_handle"><i class="fa-solid fa-arrows-left-right"></i></span>
+            </div>
+            <span class="compare_tag tag_raw">RAW</span>
+            <span class="compare_tag tag_graded" id="compareGradedTag">Cinematic</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="compare_range"
+              id="compareRange"
+              aria-label="Before and after color grade slider"
+            />
+          </div>
+        </section>
+
+        <section class="info_section" id="events">
+          <div class="section_head">
+            <h3>Upcoming Events</h3>
+            <span>Workshops &amp; Live Exhibitions</span>
+          </div>
+          <div class="cards_grid">
+            <article class="glass_card">
+              <span class="card_badge">Dec 22 &bull; 6:00 PM</span>
+              <h4>Golden Hour Street Walk</h4>
+              <p>Guided 2-hour city walk focusing on natural shadows and candid framing.</p>
+              <button class="card_btn rsvp_btn" type="button">RSVP Spot</button>
+            </article>
+            <article class="glass_card">
+              <span class="card_badge">Jan 05 &bull; 4:00 PM</span>
+              <h4>Minimalist Portrait Lighting</h4>
+              <p>Hands-on indoor session using single-source diffused light setups.</p>
+              <button class="card_btn rsvp_btn" type="button">RSVP Spot</button>
+            </article>
+            <article class="glass_card">
+              <span class="card_badge">Jan 18 &bull; 7:30 PM</span>
+              <h4>Winter Print Gallery Night</h4>
+              <p>Open studio evening showcasing 4K fine-art prints and artist Q&amp;A.</p>
+              <button class="card_btn rsvp_btn" type="button">RSVP Spot</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="info_section" id="store">
+          <div class="section_head">
+            <h3>Print Store</h3>
+            <span>Archival Quality &amp; Sessions</span>
+          </div>
+          <div class="cards_grid">
+            <article class="glass_card">
+              <span class="card_badge">Digital</span>
+              <h4>4K Wallpaper Pack</h4>
+              <p class="price_tag">$19</p>
+              <p>Set of 12 high-resolution curated frames for desktop and mobile.</p>
+              <button class="card_btn store_btn" type="button" data-id="wallpaper-pack" data-name="4K Wallpaper Pack" data-price="19">Add to Bag</button>
+            </article>
+            <article class="glass_card">
+              <span class="card_badge">Framed Print</span>
+              <h4>Museum Matte 16&times;24</h4>
+              <p class="price_tag">$85</p>
+              <p>Signed archival pigment print on cotton rag with matte black frame.</p>
+              <div class="store_card_actions">
+                <button class="card_btn store_btn" type="button" data-id="museum-matte" data-name="Museum Matte 16x24" data-price="85">Add to Bag</button>
+                <button class="card_btn preview_wall_btn" type="button" id="previewWallBtn"><i class="fa-regular fa-image"></i> Preview on Wall</button>
+              </div>
+            </article>
+            <article class="glass_card">
+              <span class="card_badge">Booking</span>
+              <h4>1-Hour Portrait Session</h4>
+              <p class="price_tag">$150</p>
+              <p>Outdoor or studio shoot with 20 color-graded digital deliverables.</p>
+              <button class="card_btn store_btn" type="button" data-id="portrait-session" data-name="1-Hour Portrait Session" data-price="150">Book Package</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="contact_grid" id="contact">
+          <div class="glass_card contact_card">
+            <span class="card_badge">Visit &amp; Connect</span>
+            <h3>Contact Studio</h3>
+            <p>Have a project, print inquiry, or custom shoot in mind? Reach out anytime.</p>
+            <ul class="contact_list">
+              <li>
+                <span class="contact_icon"><i class="fa-solid fa-location-dot"></i></span>
+                <div class="contact_detail">
+                  <small>Studio</small>
+                  <span>Studio 4B, Heritage Arts District</span>
+                </div>
+              </li>
+              <li>
+                <span class="contact_icon"><i class="fa-solid fa-phone"></i></span>
+                <div class="contact_detail">
+                  <small>Phone</small>
+                  <a href="tel:+919876543210">+91 98765 43210</a>
+                </div>
+              </li>
+              <li>
+                <span class="contact_icon"><i class="fa-solid fa-envelope"></i></span>
+                <div class="contact_detail">
+                  <small>Email</small>
+                  <a href="mailto:hello@lenscraftstudio.com">hello@lenscraftstudio.com</a>
+                </div>
+              </li>
+            </ul>
+            <div id="studioMap" class="studio_map" aria-label="Map of LensCraft Studio"></div>
+            <div class="contact_hours">
+              <span class="status_dot"></span>
+              <span>Open Tue &ndash; Sun &bull; 9:00 AM &ndash; 7:00 PM</span>
+            </div>
+          </div>
+
+          <form class="glass_card feedback_form" id="feedback">
+            <span class="card_badge">Direct Note</span>
+            <h3>Send Feedback or Inquiry</h3>
+            <p>Share your vision, print request, or session notes and we&rsquo;ll reply within 24 hours.</p>
+            <div class="form_row">
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Your Email" required />
+            </div>
+            <textarea rows="4" placeholder="Share feedback or shoot details..." required></textarea>
+            <div class="form_actions_row">
+              <button class="btn_primary" type="submit">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+              <p class="form_status" id="formStatus" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site_footer">
+        <div class="footer_inner">
+          <div class="footer_brand">
+            <a href="index.html" class="footer_logo">
+              <img src="logo.png" alt="LensCraft Studio Logo" />
+              <span>LensCraft Studio</span>
+            </a>
+            <p>Fine-art street, portrait, and landscape photography crafted in natural light.</p>
+          </div>
+
+          <div class="footer_links_group">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="exhibits.html">Exhibits</a></li>
+              <li><a href="#colorgrade">Color Grade</a></li>
+              <li><a href="#events">Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer_links_group">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="#store">Print Store</a></li>
+              <li><a href="blog.html">Journal</a></li>
+              <li><a href="book.html">Book a Shoot</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer_social_group">
+            <h4>Follow</h4>
+            <div class="footer_socials">
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+            <p class="footer_shortcut_hint">Press <kbd>?</kbd> for keyboard shortcuts</p>
+          </div>
+        </div>
+        <div class="footer_bottom">
+          <span>&copy; 2026 LensCraft Studio. All rights reserved.</span>
+          <span>Crafted with natural light &amp; 35mm</span>
+        </div>
+      </footer>
+
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox_close" id="lightboxClose" aria-label="Close preview">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button class="lightbox_nav lightbox_prev" id="lightboxPrev" aria-label="Previous photo">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="lightbox_content" id="lightboxContent">
+          <div class="lightbox_progress"><span id="lightboxProgressBar"></span></div>
+          <div class="lightbox_img_wrap">
+            <img src="photo.jpg" alt="Expanded photo preview" id="lightboxImg" />
+          </div>
+          <div class="lightbox_caption">
+            <div>
+              <h4 id="lightboxTitle"></h4>
+              <p id="lightboxExif"></p>
+            </div>
+            <div class="lightbox_actions">
+              <button class="lightbox_zoom" id="lightboxPlay" type="button" aria-label="Toggle slideshow">
+                <i class="fa-solid fa-play"></i> Slideshow
+              </button>
+              <button class="lightbox_zoom" id="lightboxFullscreen" type="button" aria-label="Toggle fullscreen">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+              <button class="lightbox_zoom" id="lightboxZoom" type="button" aria-label="Toggle zoom">
+                <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom
+              </button>
+              <button class="lightbox_zoom lightbox_order_btn" id="lightboxOrderPrint" type="button" aria-label="Order print of this photo">
+                <i class="fa-solid fa-bag-shopping"></i> Order Print
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="lightbox_nav lightbox_next" id="lightboxNext" aria-label="Next photo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="shortcuts_modal" id="wallPreviewModal" aria-hidden="true">
+        <div class="shortcuts_card wall_modal_card">
+          <div class="shortcuts_head">
+            <h3><i class="fa-regular fa-image"></i> Print Room Wall Preview</h3>
+            <button type="button" id="wallPreviewClose" aria-label="Close wall preview">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="wall_stage">
+            <div class="wall_frame frame_black" id="wallFrame">
+              <div class="wall_mat">
+                <img src="images/alpine-dawn.jpg" alt="Framed print preview" id="wallPreviewImg" />
+              </div>
+            </div>
+            <span class="wall_size_note">Museum Matte 16&times;24 in &bull; Archival Cotton Rag</span>
+          </div>
+          <div class="wall_controls">
+            <div class="wall_control_group">
+              <small>Frame Finish</small>
+              <div class="wall_pills">
+                <button type="button" class="filter_btn wall_frame_btn active" data-frame="frame_black">Matte Black</button>
+                <button type="button" class="filter_btn wall_frame_btn" data-frame="frame_walnut">Warm Walnut</button>
+                <button type="button" class="filter_btn wall_frame_btn" data-frame="frame_gold">Brushed Gold</button>
+              </div>
+            </div>
+            <div class="wall_control_group">
+              <small>Select Artwork</small>
+              <div class="wall_thumbs">
+                <button type="button" class="wall_thumb_btn active" data-src="images/alpine-dawn.jpg" data-title="Alpine Dawn"><img src="images/alpine-dawn.jpg" alt="Alpine Dawn" /></button>
+                <button type="button" class="wall_thumb_btn" data-src="images/studio-silence.jpg" data-title="Studio Silence"><img src="images/studio-silence.jpg" alt="Studio Silence" /></button>
+                <button type="button" class="wall_thumb_btn" data-src="images/neon-rain.jpg" data-title="Neon Rain"><img src="images/neon-rain.jpg" alt="Neon Rain" /></button>
+                <button type="button" class="wall_thumb_btn" data-src="images/monochrome-ridge.jpg" data-title="Monochrome Ridge"><img src="images/monochrome-ridge.jpg" alt="Monochrome Ridge" /></button>
+                <button type="button" class="wall_thumb_btn" data-src="images/featured-exhibit.jpg" data-title="Shadows & Golden Hour"><img src="images/featured-exhibit.jpg" alt="Shadows & Golden Hour" /></button>
+              </div>
+            </div>
+            <button type="button" class="btn_primary wall_add_btn" id="wallAddToBagBtn">
+              <i class="fa-solid fa-bag-shopping"></i> Add Framed Print ($85)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shortcuts_modal" id="shortcutsModal" aria-hidden="true">
+        <div class="shortcuts_card">
+          <div class="shortcuts_head">
+            <h3><i class="fa-regular fa-keyboard"></i> Keyboard Shortcuts</h3>
+            <button type="button" id="shortcutsClose" aria-label="Close shortcuts">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <ul class="shortcuts_list">
+            <li><span>Toggle Sidebar Menu</span><kbd>M</kbd></li>
+            <li><span>Switch Background Mood</span><kbd>T</kbd></li>
+            <li><span>Open Shopping Bag</span><kbd>B</kbd></li>
+            <li><span>Browse Lightbox Photos</span><kbd>&larr; / &rarr;</kbd></li>
+            <li><span>Show Shortcuts</span><kbd>?</kbd></li>
+            <li><span>Close Any Open Panel</span><kbd>Esc</kbd></li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="cart_drawer" id="cartDrawer" aria-hidden="true">
+        <div class="cart_header">
+          <h3><i class="fa-solid fa-bag-shopping"></i> Your Bag</h3>
+          <button class="cart_close" id="cartClose" type="button" aria-label="Close bag">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="cart_items" id="cartItems">
+          <p class="cart_empty">Your bag is empty. Add a print or session from the Store.</p>
+        </div>
+        <div class="cart_footer">
+          <div class="cart_total">
+            <span>Total</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <button class="btn_primary cart_checkout" id="cartCheckout" type="button">
+            <i class="fa-solid fa-check"></i> Request Order / Booking
+          </button>
+          <p class="cart_status" id="cartStatus" aria-live="polite"></p>
+        </div>
+      </aside>
+      <button class="scroll_top_btn" id="scrollTopBtn" type="button" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+
+      <div class="toast_container" id="toastContainer" aria-live="polite"></div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+    <script src="js/ux.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/compare.js" defer></script>
+    <script src="js/exhibit.js" defer></script>
+    <script src="js/mood.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/navigation.js" defer></script>
+    <script src="js/sections.js" defer></script>
+  </body>
+</html>
